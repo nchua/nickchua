@@ -1,0 +1,905 @@
+/* ==========================================================================
+   Work-first pages: homepage, project index, case studies.
+   Sits on top of style.css and reuses its tokens. The one bright thing on
+   the page is the work itself: the commit ledger and the real app screens.
+   ========================================================================== */
+
+:root {
+    --container-wide: 1040px;
+    --frame: #111110;
+    --bar: rgba(28, 27, 25, 0.3);
+    --bar-strong: var(--accent);
+}
+
+html[data-theme="dark"] {
+    --frame: #0B0504;
+    --bar: rgba(241, 229, 207, 0.3);
+}
+
+.container--wide {
+    max-width: var(--container-wide);
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+}
+
+.top-link[aria-current="page"] {
+    color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Statement
+   -------------------------------------------------------------------------- */
+
+.statement--work {
+    padding-bottom: clamp(2.5rem, 7vh, 4rem);
+}
+
+.statement--work h1 {
+    max-width: 22ch;
+}
+
+.statement--work .lede {
+    margin-top: 1.5rem;
+    max-width: 46ch;
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.meta span + span::before {
+    content: '\00B7';
+    margin: 0 0.75em;
+}
+
+/* --------------------------------------------------------------------------
+   The ledger: one bar per week, stacked by project
+   -------------------------------------------------------------------------- */
+
+.ledger {
+    padding-bottom: var(--s6);
+}
+
+.ledger-figure {
+    position: relative;
+}
+
+.ledger-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.ledger-svg .wk rect {
+    fill: var(--bar);
+    transition: opacity 200ms ease;
+}
+
+.ledger-svg .wk rect[data-key="arise"] {
+    fill: var(--bar-strong);
+}
+
+.ledger-svg.is-focus .wk rect {
+    opacity: 0.18;
+}
+
+.ledger-svg.is-focus .wk rect.is-on {
+    opacity: 1;
+    fill: var(--bar-strong);
+}
+
+.ledger-svg .wk .hit {
+    fill: transparent;
+}
+
+.ledger-svg .wk:hover rect:not(.hit) {
+    opacity: 1;
+    filter: brightness(1.15);
+}
+
+.ledger-svg text {
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    fill: var(--ink-faint);
+}
+
+.ledger-svg .base {
+    stroke: var(--hairline);
+    stroke-width: 1;
+}
+
+.ledger-tip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.5rem 0.75rem;
+    background: var(--ink);
+    color: var(--canvas);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -110%);
+    transition: opacity 120ms ease;
+    z-index: 5;
+}
+
+.ledger-tip.is-on {
+    opacity: 1;
+}
+
+.ledger-tip b {
+    font-weight: 500;
+    display: block;
+    opacity: 0.7;
+}
+
+.ledger-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s2) var(--s4);
+    margin-top: var(--s3);
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.ledger-caption .key {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 0.4em;
+    background: var(--accent);
+    vertical-align: baseline;
+}
+
+/* --------------------------------------------------------------------------
+   Flagship
+   -------------------------------------------------------------------------- */
+
+.flagship {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+    padding: var(--s6) 0 var(--s7);
+}
+
+.flagship h2,
+.section-title {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: clamp(1.625rem, 3.6vw, 2.25rem);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    margin: 0.75rem 0 1.25rem;
+    text-wrap: balance;
+}
+
+.flagship p {
+    color: var(--ink-soft);
+    max-width: 50ch;
+}
+
+.flagship p + p {
+    margin-top: 1rem;
+}
+
+.figures {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: var(--s3) clamp(1.25rem, 3.5vw, 2.5rem);
+    margin: var(--s5) 0;
+    list-style: none;
+}
+
+.figures b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.375rem, 2.8vw, 1.75rem);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+
+.figures span {
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s4);
+    align-items: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: 1px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover,
+.btn:active {
+    background: var(--ink);
+    color: var(--canvas);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.text-link:hover,
+.text-link:active {
+    color: var(--accent);
+}
+
+/* The phone: a plain dark slab, the screen does the talking */
+.device {
+    justify-self: center;
+    width: 100%;
+    max-width: 300px;
+}
+
+.device-body {
+    position: relative;
+    aspect-ratio: 1206 / 2622;
+    padding: 9px;
+    border-radius: 46px;
+    background: var(--frame);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.08) inset,
+        0 30px 60px -28px rgba(20, 10, 4, 0.55),
+        0 12px 24px -16px rgba(20, 10, 4, 0.4);
+}
+
+.device-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 38px;
+    overflow: hidden;
+    background: #07090d;
+}
+
+.device-screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 350ms ease;
+}
+
+.device-screen img.is-on {
+    opacity: 1;
+}
+
+.device-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.25rem;
+    margin-top: var(--s3);
+}
+
+.device-tab {
+    min-height: 44px;
+    padding: 0 0.625rem;
+    background: none;
+    border: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.device-tab:hover,
+.device-tab[aria-selected="true"] {
+    color: var(--ink);
+}
+
+.device-tab[aria-selected="true"] {
+    box-shadow: 0 -1px 0 var(--accent) inset;
+}
+
+.device-tab:active {
+    transform: scale(0.95);
+}
+
+.device-note {
+    margin-top: var(--s2);
+    text-align: center;
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--ink-faint);
+    min-height: 3em;
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Project index: each row carries its own year of commits
+   -------------------------------------------------------------------------- */
+
+.work {
+    padding-bottom: var(--s7);
+}
+
+.projects {
+    list-style: none;
+}
+
+.project::after {
+    content: '';
+    display: block;
+    height: 5px;
+    background: var(--rule) repeat-x center / 600px 5px;
+}
+
+.project-row {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) 200px 9.5rem;
+    grid-template-areas: "no body spark status";
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    margin: 0 -1rem;
+}
+
+a.project-row:hover,
+a.project-row:active {
+    background-color: var(--tint);
+}
+
+.p-body { grid-area: body; }
+.p-spark { grid-area: spark; }
+.p-status { grid-area: status; }
+
+.p-name {
+    display: block;
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: color 200ms ease;
+}
+
+a.project-row:hover .p-name {
+    color: var(--accent);
+}
+
+.p-line {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 52ch;
+}
+
+.p-stack {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.spark {
+    display: block;
+    width: 100%;
+    height: 34px;
+}
+
+.spark rect {
+    fill: var(--bar);
+}
+
+.project-row:hover .spark rect {
+    fill: var(--accent);
+}
+
+.spark-label {
+    display: block;
+    margin-top: 0.375rem;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-faint);
+}
+
+.p-status {
+    justify-self: end;
+    text-align: right;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+}
+
+.p-status.is-live {
+    color: var(--ink);
+}
+
+.p-status.is-live::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.6em;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Method
+   -------------------------------------------------------------------------- */
+
+.method {
+    padding-bottom: var(--s7);
+}
+
+.method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s5);
+    margin-top: var(--s5);
+}
+
+.method-grid h3 {
+    font-family: var(--font-body);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0.625rem 0 0.625rem;
+}
+
+.method-grid p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.section-intro {
+    max-width: 54ch;
+    color: var(--ink-soft);
+}
+
+.index-head a.micro:hover {
+    color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Case study
+   -------------------------------------------------------------------------- */
+
+.case-head {
+    padding: clamp(3.5rem, 10vh, 6rem) 0 var(--s5);
+}
+
+.case-head h1 {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: clamp(1.875rem, 5vw, 3rem);
+    line-height: 1.22;
+    max-width: 20ch;
+    margin-top: 1rem;
+    text-wrap: balance;
+}
+
+.case-head .lede {
+    margin-top: 1.5rem;
+    max-width: 52ch;
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s4);
+    padding: var(--s4) 0;
+    list-style: none;
+}
+
+.facts dt {
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.facts dd {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.case-section {
+    padding: var(--s6) 0 0;
+}
+
+.case-section > p,
+.case-section > ul {
+    max-width: 62ch;
+    color: var(--ink-soft);
+}
+
+.case-section > p + p {
+    margin-top: 1rem;
+}
+
+.case-section > ul {
+    margin-top: 1rem;
+    padding-left: 1.1rem;
+}
+
+.case-section li + li {
+    margin-top: 0.5rem;
+}
+
+.case-section strong {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.screens {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 232px);
+    gap: var(--s4);
+    margin-top: var(--s5);
+    padding-bottom: var(--s3);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+}
+
+.screens figure {
+    scroll-snap-align: start;
+}
+
+.screens .device-body {
+    padding: 7px;
+    border-radius: 36px;
+}
+
+.screens .device-screen {
+    border-radius: 30px;
+}
+
+.screens img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.screens figcaption {
+    margin-top: var(--s3);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.screens figcaption b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.25rem;
+}
+
+/* System diagram */
+.system {
+    margin-top: var(--s5);
+}
+
+.system svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.system .box {
+    fill: var(--tint);
+    stroke: var(--hairline);
+}
+
+.system .box--core {
+    stroke: var(--accent);
+}
+
+.system .wire {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+    fill: none;
+}
+
+.system .t {
+    font-family: var(--font-body);
+    font-size: 15px;
+    fill: var(--ink);
+}
+
+.system .s {
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--ink-faint);
+}
+
+.system .arrow {
+    fill: var(--ink-faint);
+}
+
+/* Hard parts */
+.stories {
+    display: grid;
+    gap: var(--s5);
+    margin-top: var(--s5);
+}
+
+.story {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.story h3 {
+    font-family: var(--font-body);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.story p {
+    margin-top: 0.5rem;
+    max-width: 62ch;
+    color: var(--ink-soft);
+}
+
+.story code,
+.case-section code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.8125em;
+    padding: 0.1em 0.35em;
+    background: var(--tint);
+    color: var(--ink);
+}
+
+/* The math, live */
+.calc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s5);
+    align-items: center;
+    margin-top: var(--s5);
+    padding: var(--s5);
+    background: var(--tint);
+}
+
+.calc-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+}
+
+.calc label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.calc input {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 0.375rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--hairline);
+    border-radius: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.calc input:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.calc-out b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.calc-out span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.case-next {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding: var(--s6) 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+    .flagship {
+        grid-template-columns: 1fr;
+        padding-top: var(--s5);
+    }
+
+    .device {
+        max-width: 260px;
+    }
+
+    .method-grid {
+        grid-template-columns: 1fr;
+        gap: var(--s4);
+    }
+
+    .project-row {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        grid-template-areas: "no body" ". spark" ". status";
+        row-gap: 0.875rem;
+        align-items: start;
+    }
+
+    .project-row .e-no {
+        padding-top: 0.5rem;
+    }
+
+    .p-spark,
+    .p-status {
+        justify-self: start;
+        text-align: left;
+    }
+
+    .p-spark {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .facts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .calc {
+        grid-template-columns: 1fr;
+        padding: var(--s4);
+    }
+}
+
+@media (max-width: 560px) {
+    .figures {
+        grid-template-columns: repeat(2, auto);
+    }
+
+    .top-nav {
+        gap: var(--s3);
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .device-screen img,
+    .ledger-svg .wk rect {
+        transition: none;
+    }
+}
+
+/* style.css pins .e-no to a named grid area; stories have no named areas */
+.story .e-no {
+    grid-area: auto;
+    padding-top: 0.5rem;
+}
+
+.wordmark {
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .ledger .index-head,
+    .work .index-head {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .ledger-svg text {
+        font-size: 16px;
+        letter-spacing: 0.08em;
+    }
+
+    .ledger-svg text:nth-of-type(even) {
+        display: none;
+    }
+}
