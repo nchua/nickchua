@@ -52,12 +52,12 @@ def phones(items: List[Tuple[str, str, str]]) -> str:
 
 
 def main() -> None:
-    """Write the case study page."""
+    """Write the ARISE page."""
     home = (SITE / "index.html").read_text()
     head = home[: home.index("<main>")]
     head = swap(head, "<title>Nick Chua</title>", "<title>ARISE &middot; Nick Chua</title>")
     head = swap(head, HOME_DESCRIPTION, CASE_DESCRIPTION)
-    foot = home[home.index("</main>"):].replace('<script src="/js/ledger-data.js"></script>\n', "")
+    foot = home[home.index("</main>"):]
 
     goal_shot = "goal-detail" if has("goal-detail") else "weekly-report"
     wear = phones([
@@ -78,7 +78,7 @@ def main() -> None:
         <div class="container container--wide">
             <div class="case-hero">
                 <header class="case-head">
-                    <p class="micro"><a href="/#work">&larr; Work</a> &nbsp;&middot;&nbsp; 001 &middot; Case study</p>
+                    <p class="micro"><a href="/#work">&larr; Work</a></p>
                     <h1>ARISE<span class="stop">.</span></h1>
                     <p class="lede">The workout app I built for myself. It helps me plan towards strength goals, integrates with my WHOOP and Apple Watch, and acts as the system of record for my lifts. That&rsquo;s it right here. Scroll it and tap around.</p>
                 </header>
@@ -96,13 +96,6 @@ def main() -> None:
                 </div>
             </div>
 
-            <hr class="rule">
-            <dl class="facts">
-                <div><dt>Role</dt><dd>All of it. Product, design, iOS, backend, ops.</dd></div>
-                <div><dt>Timeline</dt><dd>January 2026 to now</dd></div>
-                <div><dt>Stack</dt><dd>SwiftUI, FastAPI, Postgres, Claude Vision, HealthKit, WHOOP</dd></div>
-                <div><dt>Status</dt><dd>On my phone every day. App Store submission in progress.</dd></div>
-            </dl>
             <hr class="rule">
 
             <section class="case-section">
@@ -258,9 +251,9 @@ def main() -> None:
                         <rect class="box" x="1" y="1" width="200" height="74"/><text class="s" x="18" y="27">Runs, heart rate</text><text class="t" x="18" y="53">Apple Watch</text>
                         <rect class="box" x="1" y="113" width="200" height="74"/><text class="s" x="18" y="139">Recovery, sleep, strain</text><text class="t" x="18" y="165">WHOOP</text>
                         <rect class="box" x="1" y="225" width="200" height="74"/><text class="s" x="18" y="251">Any gym app</text><text class="t" x="18" y="277">A screenshot</text>
-                        <rect class="box" x="290" y="96" width="200" height="108"/><text class="s" x="308" y="124">SwiftUI &middot; 31k lines</text><text class="t" x="308" y="152">iOS app</text><text class="s" x="308" y="180">Renders, never decides</text>
-                        <rect class="box box--core" x="580" y="96" width="200" height="108"/><text class="s" x="598" y="124">FastAPI &middot; Railway</text><text class="t" x="598" y="152">Backend</text><text class="s" x="598" y="180">127 endpoints &middot; 1,026 tests</text>
-                        <rect class="box" x="868" y="1" width="171" height="74"/><text class="s" x="884" y="27">51 migrations</text><text class="t" x="884" y="53">Postgres</text>
+                        <rect class="box" x="290" y="96" width="200" height="108"/><text class="s" x="308" y="124">SwiftUI</text><text class="t" x="308" y="152">iOS app</text><text class="s" x="308" y="180">Renders, never decides</text>
+                        <rect class="box box--core" x="580" y="96" width="200" height="108"/><text class="s" x="598" y="124">FastAPI &middot; Railway</text><text class="t" x="598" y="152">Backend</text><text class="s" x="598" y="180">Does the math</text>
+                        <rect class="box" x="868" y="1" width="171" height="74"/><text class="s" x="884" y="27">The record</text><text class="t" x="884" y="53">Postgres</text>
                         <rect class="box" x="868" y="113" width="171" height="74"/><text class="s" x="884" y="139">Plan against actuals</text><text class="t" x="884" y="165">Training Calendar</text>
                         <rect class="box" x="868" y="225" width="171" height="74"/><text class="s" x="884" y="251">Audit, limits, settings</text><text class="t" x="884" y="277">Owner console</text>
                         <path class="wire" marker-end="url(#ah)" d="M201 38 C250 38 245 126 288 126"/>
@@ -273,8 +266,8 @@ def main() -> None:
                     </svg>
                 </div>
                 <dl class="parts">
-                    <div><dt>iOS app</dt><dd>SwiftUI, about 31,000 lines. It logs workouts, shows progress and reads Apple Health. It sends what happened to the server and displays what comes back.</dd></div>
-                    <div><dt>Backend</dt><dd>FastAPI and Postgres, hosted on Railway. 127 endpoints, 1,026 tests and 51 database migrations. A push to the main branch deploys it.</dd></div>
+                    <div><dt>iOS app</dt><dd>SwiftUI. It logs workouts, shows progress and reads Apple Health. It sends what happened to the server and displays what comes back.</dd></div>
+                    <div><dt>Backend</dt><dd>FastAPI and Postgres, hosted on Railway. A push to the main branch deploys it.</dd></div>
                     <div><dt>Screenshots</dt><dd>The image goes to the server, Claude reads the exercises, sets, reps and weights, and each exercise is matched to the catalog. I see the result and can edit it before it saves.</dd></div>
                     <div><dt>WHOOP</dt><dd>Connected once from the app. After that the server pulls workouts, recovery and sleep on its own and matches each workout to the session I logged by time.</dd></div>
                     <div><dt>Apple Watch</dt><dd>The phone reads runs and heart rate from Apple Health and sends them up. Runs become their own sessions. Heart rate gets attached to the sets it happened during.</dd></div>

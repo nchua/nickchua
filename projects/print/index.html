@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print &middot; Nick Chua</title>
+    <meta name="description" content="Print: a film look for iPhone photos, built because I am boycotting Rian Johnson.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/work.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script>(function(){if(window.__nctheme)return;window.__nctheme=1;var d=document.documentElement;if(!d.hasAttribute('data-theme')){var t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.setAttribute('data-theme',t);}function s(){var p=String(d.getAttribute('data-theme')==='dark');var els=document.querySelectorAll('[data-theme-toggle]');for(var i=0;i<els.length;i++){els[i].setAttribute('aria-pressed',p);}}document.addEventListener('DOMContentLoaded',s);document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e2){}s();});})();</script>
+</head>
+<body>
+    <header class="site-top">
+        <div class="container container--wide">
+            <div class="site-top-inner">
+                <a href="/" class="wordmark">Nick Chua</a>
+                <nav class="top-nav" aria-label="Site">
+                    <a href="/#work" class="top-link">Work</a>
+                    <a href="/writing" class="top-link">Writing</a>
+                    <a href="mailto:nick@nickchua.me" class="top-link">Contact</a>
+                </nav>
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme"></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container container--wide">
+            <header class="case-head">
+                <p class="micro"><a href="/#work">&larr; Work</a></p>
+                <h1>Print<span class="stop">.</span></h1>
+                <p class="lede">A film look for iPhone photos. I built it because I really dislike Rian Johnson, and I&rsquo;m boycotting all of his work.</p>
+            </header>
+            <hr class="rule">
+
+            <section class="case-section">
+                <p class="micro">Why I built it</p>
+                <h2 class="section-title">This is a boycott.</h2>
+                <p>Rian Johnson directed Episode 8, which I believe was the turning point in ruining the Star Wars franchise that I grew up with. (I wrote about where that trilogy ended up in <a class="inline" href="/articles/end-of-skywalkers.html">The End of The Skywalkers</a>.)</p>
+                <p>Since then I&rsquo;ve refused to 1) watch anything he&rsquo;s produced, Knives Out included, and 2) consume any content he&rsquo;s created. That includes the newest viral photo app, the one he publicized on X.</p>
+                <p>So what I did was have my friends take photos with their purchased version of the app, and I attempted to distill it for my own use.</p>
+            </section>
+
+            <section class="case-section">
+                <p class="micro">The reference photos</p>
+                <h2 class="section-title">What my friends sent me.</h2>
+                <p>They shot the same scene twice, once with the stock iPhone camera and once with the app. These are what I worked from.</p>
+                <div class="refs">
+                    <figure>
+                        <div class="ref-pair"><img src="/images/work/print/ref-office-stock.webp" alt="An office, stock iPhone camera" width="750" height="1000" loading="lazy"><img src="/images/work/print/ref-office-app.webp" alt="An office, shot with the app" loading="lazy"></div>
+                        <figcaption><b>An office</b>Stock camera on the left, the app on the right.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="ref-pair"><img src="/images/work/print/ref-street-stock.webp" alt="A street, stock iPhone camera" width="750" height="1000" loading="lazy"><img src="/images/work/print/ref-street-app.webp" alt="A street, shot with the app" loading="lazy"></div>
+                        <figcaption><b>A street</b>Same order.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="ref-pair ref-pair--one"><img src="/images/work/print/ref-livingroom-app.webp" alt="A living room, shot with the app" loading="lazy"></div>
+                        <figcaption><b>A living room</b>The app only.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <p class="micro">Mine</p>
+                <h2 class="section-title">What I made.</h2>
+                <p>These are my own photos. The left side of each is what the iPhone gives you, and the right side is Print. It runs entirely on the phone, with no server and no subscription.</p>
+                <div class="compares">
+                    <figure class="compare" data-compare>
+                        <div class="compare-frame">
+                            <img src="/images/work/print/mine-window-print.webp" alt="My window, rendered by Print" width="600" height="800" loading="lazy">
+                            <img class="compare-top" src="/images/work/print/mine-window-iphone.webp" alt="My window, stock iPhone rendering" width="600" height="800" loading="lazy">
+                            <span class="compare-line"></span>
+                            <span class="compare-tag compare-tag--l">iPhone</span><span class="compare-tag compare-tag--r">Print</span>
+                            <input type="range" min="0" max="100" value="50" aria-label="My window: move between the iPhone photo and Print">
+                        </div>
+                        <figcaption><b>My window</b>Drag the line.</figcaption>
+                    </figure>
+                    <figure class="compare" data-compare>
+                        <div class="compare-frame">
+                            <img src="/images/work/print/mine-hallway-print.webp" alt="My hallway, rendered by Print" width="600" height="800" loading="lazy">
+                            <img class="compare-top" src="/images/work/print/mine-hallway-iphone.webp" alt="My hallway, stock iPhone rendering" width="600" height="800" loading="lazy">
+                            <span class="compare-line"></span>
+                            <span class="compare-tag compare-tag--l">iPhone</span><span class="compare-tag compare-tag--r">Print</span>
+                            <input type="range" min="0" max="100" value="50" aria-label="My hallway: move between the iPhone photo and Print">
+                        </div>
+                        <figcaption><b>My hallway</b>The first version came out lemon yellow.</figcaption>
+                    </figure>
+                    <figure class="compare" data-compare>
+                        <div class="compare-frame">
+                            <img src="/images/work/print/mine-dog-print.webp" alt="The dog, rendered by Print" width="600" height="800" loading="lazy">
+                            <img class="compare-top" src="/images/work/print/mine-dog-iphone.webp" alt="The dog, stock iPhone rendering" width="600" height="800" loading="lazy">
+                            <span class="compare-line"></span>
+                            <span class="compare-tag compare-tag--l">iPhone</span><span class="compare-tag compare-tag--r">Print</span>
+                            <input type="range" min="0" max="100" value="50" aria-label="The dog: move between the iPhone photo and Print">
+                        </div>
+                        <figcaption><b>The dog</b>Indoors, under warm light.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <p class="micro">How it went</p>
+                <h2 class="section-title">The results aren&rsquo;t perfect.</h2>
+                <p>That part was actually illuminating. It&rsquo;s very hard to distill taste from the finished pictures.</p>
+                <p>Honestly, I didn&rsquo;t spend much time on this project. But it was fun to vent my anger for a bit.</p>
+            </section>
+
+            <div class="case-next">
+                <a class="text-link" href="/#work">Back to all work &rarr;</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <hr class="rule rule--drift">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="https://twitter.com/nickchua5" target="_blank" rel="noopener">Twitter</a>
+                    <a href="https://linkedin.com/in/nickchua" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://instagram.com/nickchewie" target="_blank" rel="noopener">Instagram</a>
+                    <a href="mailto:nick@nickchua.me">Email</a>
+                </div>
+                <p class="footer-copy">No line on this page is perfectly straight &middot; &copy; 2026</p>
+            </div>
+        </div>
+    </footer>
+    <script src="/js/work.js"></script>
+</body>
+</html>
