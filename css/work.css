@@ -333,7 +333,6 @@ a.project-row:hover .p-name {
 }
 
 .case-section > p {
-    max-width: 62ch;
     color: var(--ink-soft);
 }
 
@@ -413,7 +412,6 @@ a.project-row:hover .p-name {
 
 .story p {
     margin-top: 0.5rem;
-    max-width: 62ch;
     color: var(--ink-soft);
 }
 
@@ -914,7 +912,6 @@ a.project-row:hover .p-name {
     font-size: 0.9375rem;
     font-style: italic;
     color: var(--ink-soft);
-    max-width: 62ch;
 }
 
 /* live web app in a frame */
@@ -1258,7 +1255,6 @@ a.inline:hover {
 }
 
 .parts dd {
-    max-width: 62ch;
     color: var(--ink-soft);
 }
 
@@ -1313,7 +1309,7 @@ a.inline:hover {
 
 .compares {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s4);
     margin-top: var(--s5);
 }
@@ -1323,6 +1319,20 @@ a.inline:hover {
     position: relative;
     overflow: hidden;
     background: var(--frame);
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.compare-frame img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.compare-frame.is-dragging .compare-line::after {
+    transform: scale(0.92);
 }
 
 .compare-top {
@@ -1373,18 +1383,16 @@ a.inline:hover {
 .compare-tag--l { left: 0.625rem; }
 .compare-tag--r { right: 0.625rem; }
 
+/* Keyboard-only control: focusable, never in the pointer's way */
 .compare-frame input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
     position: absolute;
-    inset: 0;
+    left: 0;
+    bottom: 0;
     width: 100%;
-    height: 100%;
+    height: 1px;
     margin: 0;
     opacity: 0;
-    cursor: ew-resize;
-    touch-action: pan-y;
-    -webkit-tap-highlight-color: transparent;
+    pointer-events: none;
 }
 
 .compare-frame:focus-within {
@@ -1393,5 +1401,19 @@ a.inline:hover {
 }
 
 @media (max-width: 760px) {
-    .compares { grid-template-columns: 1fr; max-width: 420px; }
+    .compares { grid-template-columns: 1fr; }
+}
+
+/* A project page without a phone beside the title: let the intro run wide */
+.case-head:not(.case-hero .case-head) .lede {
+    max-width: none;
+}
+
+.compares {
+    max-width: 880px;
+}
+
+.case-section > .compares + p,
+.case-section > .refs + p {
+    margin-top: var(--s5);
 }

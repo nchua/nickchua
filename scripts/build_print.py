@@ -33,7 +33,7 @@ REFS = {
     "ref-livingroom-app": "chromagraph_livingroom.heic",
 }
 # name -> row in refs/wb_experiments/v3_apple_v2_v3.jpg (columns: Apple, v2, v3)
-SHEET_ROWS = {"window": 0, "hallway": 1, "dog": 2}
+SHEET_ROWS = {"window": 0, "hallway": 1}
 CELL: Tuple[int, int] = (600, 800)
 ROW_PITCH, LABEL = 844, 44
 
@@ -93,9 +93,9 @@ def compare(name: str, title: str, caption: str) -> str:
                         <div class="compare-frame">
                             <img src="/images/work/print/mine-{name}-print.webp" alt="{title}, rendered by Print" width="600" height="800" loading="lazy">
                             <img class="compare-top" src="/images/work/print/mine-{name}-iphone.webp" alt="{title}, stock iPhone rendering" width="600" height="800" loading="lazy">
-                            <span class="compare-line"></span>
                             <span class="compare-tag compare-tag--l">iPhone</span><span class="compare-tag compare-tag--r">Print</span>
                             <input type="range" min="0" max="100" value="50" aria-label="{title}: move between the iPhone photo and Print">
+                            <span class="compare-line"></span>
                         </div>
                         <figcaption><b>{title}</b>{caption}</figcaption>
                     </figure>'''
@@ -118,7 +118,6 @@ def main() -> None:
     mine = "\n".join([
         compare("window", "My window", "Drag the line."),
         compare("hallway", "My hallway", "The first version came out lemon yellow."),
-        compare("dog", "The dog", "Indoors, under warm light."),
     ])
 
     body = f'''<main>
@@ -154,13 +153,7 @@ def main() -> None:
                 <div class="compares">
 {mine}
                 </div>
-            </section>
-
-            <section class="case-section">
-                <p class="micro">How it went</p>
-                <h2 class="section-title">The results aren&rsquo;t perfect.</h2>
-                <p>That part was actually illuminating. It&rsquo;s very hard to distill taste from the finished pictures.</p>
-                <p>Honestly, I didn&rsquo;t spend much time on this project. But it was fun to vent my anger for a bit.</p>
+                <p>Clearly, we didn&rsquo;t quite hit the mark. It was actually pretty cool to see that we aren&rsquo;t able to distill taste with a few hours of prompting, but it was fun to vent my anger anyways.</p>
             </section>
 
             <div class="case-next">

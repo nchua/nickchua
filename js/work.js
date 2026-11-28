@@ -284,11 +284,39 @@
         setInterval(function () { s = s >= 90 ? 0 : s + 1; show(); }, 1000);
     }
 
-    /* ---- Before / after: a range input moves the cut between two photos ---- */
+    /* ---- Before / after: drag anywhere on the photo; the range input is for keyboards ---- */
+    function setCut(frame, pct) {
+        pct = Math.max(0, Math.min(100, pct));
+        frame.style.setProperty('--cut', pct + '%');
+        var range = frame.querySelector('input[type="range"]');
+        if (range) { range.value = Math.round(pct); }
+    }
+
+    function cutFromPointer(frame, e) {
+        var box = frame.getBoundingClientRect();
+        setCut(frame, (e.clientX - box.left) / box.width * 100);
+    }
+
+    var dragFrame = null;
+    document.addEventListener('pointerdown', function (e) {
+        var frame = e.target.closest ? e.target.closest('.compare-frame') : null;
+        if (!frame) { return; }
+        dragFrame = frame;
+        frame.classList.add('is-dragging');
+        cutFromPointer(frame, e);
+        e.preventDefault();
+    });
+    document.addEventListener('pointermove', function (e) {
+        if (dragFrame) { cutFromPointer(dragFrame, e); }
+    });
+    function endDrag() {
+        if (dragFrame) { dragFrame.classList.remove('is-dragging'); dragFrame = null; }
+    }
+    document.addEventListener('pointerup', endDrag);
+    document.addEventListener('pointercancel', endDrag);
     document.addEventListener('input', function (e) {
-        var range = e.target.closest ? e.target.closest('[data-compare] input[type="range"]') : null;
-        if (!range) { return; }
-        range.closest('[data-compare]').style.setProperty('--cut', range.value + '%');
+        var range = e.target.closest ? e.target.closest('.compare-frame input[type="range"]') : null;
+        if (range) { setCut(range.closest('.compare-frame'), +range.value); }
     });
 
     document.addEventListener('DOMContentLoaded', function () {
