@@ -399,12 +399,24 @@
         run();
     }
 
+    /* ---- Rest timer vignette: counts up in real time, like the one in the app ---- */
+    function wireRest() {
+        var el = document.querySelector('[data-rest]');
+        if (!el) { return; }
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        var s = 0;
+        function show() { el.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+        show();
+        setInterval(function () { s = s >= 90 ? 0 : s + 1; show(); }, 1000);
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         fillFigures();
         drawLedger();
         drawSparks();
         wireProto();
         wireCalc();
+        wireRest();
         drawPulse();
         wireLiveFrames();
     });

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ARISE &middot; Nick Chua</title>
-    <meta name="description" content="ARISE: a strength app that treats lifting like an RPG. How a goal becomes a weekly plan, how WHOOP and Apple Watch feed it, and what broke along the way.">
+    <meta name="description" content="ARISE: the workout app I built for myself. It plans toward strength goals, pulls from WHOOP and Apple Watch, and keeps the record of every lift.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
                 <header class="case-head">
                     <p class="micro"><a href="/#work">&larr; Work</a> &nbsp;&middot;&nbsp; 001 &middot; Case study</p>
                     <h1>ARISE<span class="stop">.</span></h1>
-                    <p class="lede">A strength app that treats lifting like an RPG. I designed it, built the iOS app and the backend, and I run it in production. That&rsquo;s it right here. Go ahead, scroll it and tap around.</p>
+                    <p class="lede">The workout app I built for myself. It helps me plan towards strength goals, integrates with my WHOOP and Apple Watch, and acts as the system of record for my lifts. That&rsquo;s it right here. Scroll it and tap around.</p>
                 </header>
                 <div class="device" data-proto="home">
                     <div class="device-body">
@@ -61,20 +61,73 @@
 
             <section class="case-section">
                 <p class="micro">Why I built it</p>
-                <h2 class="section-title">Exercise has a gratification problem.</h2>
-                <p>In 2019 I wrote <a class="inline" href="/articles/bear-case-peloton.html">the bear case for Peloton</a>. Buried in that essay is a line I still believe:</p>
-                <blockquote>Exercise is a prime example of delayed gratification. Suffer in the short term, feel good in the long run.<cite>Me, September 2019</cite></blockquote>
-                <p>Most people quit somewhere inside that gap. To me, the whole job of a fitness product is to close it.</p>
-                <p>Lifting has the worst version of the problem. You can add twenty pounds to your squat over three months and nothing about your Tuesday tells you it happened. The bar is still heavy. You still feel slow. So why would you keep going?</p>
-                <p>ARISE is my answer. Every set is worth XP. Every PR moves your rank, from E at the bottom to S at the top. The reward shows up the same day as the suffering.</p>
-                <p>I am a big fan of gamification (I said the same thing about the Apple Watch in that essay), but points are only worth something if the math underneath is honest. So that&rsquo;s where I started.</p>
+                <h2 class="section-title">Most workout apps didn&rsquo;t fit.</h2>
+                <p>Most workout apps are either over-engineered, under-engineered, or not suited to my purposes. I wanted one that helped me plan towards strength goals, integrated with my WHOOP and Apple Watch, and acted as a system of record for my exercises.</p>
+                <p>It needed to work seamlessly across my apps, with as little coordination tax as possible between the different systems I use.</p>
+                <p>The first important feature was the ability to transfer workouts I had already logged in WHOOP into my app, since WHOOP was my default place to log sets and weights. I take a screenshot of the workout, the app reads the exercises, sets, reps and weights off it, and I fix anything it got wrong before it saves.</p>
+                <p>To be honest, I&rsquo;ve only ever gone in one direction, WHOOP into my app. I&rsquo;ve found that to be more consistent than trying to port workouts from my app into WHOOP for strain tracking.</p>
             </section>
 
             <section class="case-section">
-                <p class="micro">The math</p>
-                <h2 class="section-title">One number for every set.</h2>
-                <p>Is 225 for 5 better than 205 for 8? You can&rsquo;t tell by looking, and that&rsquo;s the problem. If you can&rsquo;t compare two sets, you can&rsquo;t know if you&rsquo;re getting stronger.</p>
-                <p>The app reduces every set to an estimated one-rep max using the Epley formula, <code>weight &times; (1 + reps / 30)</code>. Beat your best on that number and it&rsquo;s a PR. No judgment calls.</p>
+                <p class="micro">Small touches</p>
+                <h2 class="section-title">The things that made it fit.</h2>
+                <p>There are small touches in the app that made it fit what I wanted.</p>
+                <ol class="touches">
+                    <li>
+                        <svg class="touch-svg" viewBox="0 0 240 120" aria-hidden="true">
+                            <rect class="t-box" x="10" y="12" width="220" height="28" rx="3"/>
+                            <text class="t-lab" x="22" y="30">SET 2</text><text class="t-txt" x="196" y="31" text-anchor="end">205 &times; 5</text>
+                            <path class="t-tick" d="M206 26 l4 4 l8 -9"/>
+                            <circle class="t-dot" cx="26" cy="64" r="3"/><text class="t-lab" x="36" y="68">REST</text>
+                            <text class="t-big" x="22" y="104" data-rest>1:30</text>
+                        </svg>
+                        <b>Rest timer</b>
+                        <span>An automatic timer between sets, so you know how much you rested.</span>
+                    </li>
+                    <li>
+                        <svg class="touch-svg" viewBox="0 0 240 120" aria-hidden="true">
+                            <path class="t-line t-draw" pathLength="1" d="M22 22 H14 V98 H22"/>
+                            <g class="t-in"><rect class="t-box" x="30" y="12" width="200" height="28" rx="3"/><text class="t-lab t-acc" x="42" y="30">A</text><text class="t-txt" x="58" y="31">Bench Press</text></g>
+                            <text class="t-lab t-in t-d2" x="42" y="64">SUPERSET &middot; ROUND 1</text>
+                            <g class="t-in t-d1"><rect class="t-box" x="30" y="80" width="200" height="28" rx="3"/><text class="t-lab t-acc" x="42" y="98">B</text><text class="t-txt" x="58" y="99">Barbell Row</text></g>
+                        </svg>
+                        <b>Supersets</b>
+                        <span>Easy to set up, with two exercises or more.</span>
+                    </li>
+                    <li>
+                        <svg class="touch-svg" viewBox="0 0 240 120" aria-hidden="true">
+                            <rect class="t-box" x="10" y="12" width="220" height="28" rx="3"/>
+                            <text class="t-lab" x="22" y="30">SET 1</text><text class="t-txt" x="196" y="31" text-anchor="end">225 &times; 5</text>
+                            <path class="t-tick t-draw" pathLength="1" d="M206 26 l4 4 l8 -9"/>
+                            <g class="t-in t-d1"><text class="t-lab" x="22" y="68">E1RM</text><text class="t-big" x="22" y="104">262.5</text></g>
+                            <g class="t-in t-d2"><rect class="t-chip" x="150" y="84" width="40" height="22" rx="3"/><text class="t-chiptxt" x="170" y="99" text-anchor="middle">PR</text></g>
+                        </svg>
+                        <b>E1RM after every lift</b>
+                        <span>An estimated one-rep max for each set, so any two sets can be compared.</span>
+                    </li>
+                    <li>
+                        <svg class="touch-svg" viewBox="0 0 240 120" aria-hidden="true">
+                            <path class="t-rule" d="M12 106 H228"/>
+                            <path class="t-line t-acc-s t-draw" pathLength="1" d="M12 78 L48 72 L84 74 L120 58 L156 50 L196 34"/><text class="t-lab t-in t-d2" x="202" y="38">DL</text>
+                            <path class="t-line t-draw t-d1" pathLength="1" d="M12 90 L48 86 L84 80 L120 76 L156 66 L196 58"/><text class="t-lab t-in t-d2" x="202" y="62">SQ</text>
+                            <path class="t-line t-draw t-d1" pathLength="1" d="M12 100 L48 98 L84 94 L120 92 L156 88 L196 82"/><text class="t-lab t-in t-d2" x="202" y="86">BP</text>
+                            <text class="t-lab t-in t-d3" x="12" y="22">+ ADD A LIFT</text>
+                        </svg>
+                        <b>Big three progression</b>
+                        <span>Progression statistics for squat, bench and deadlift, plus the ability to add the rest.</span>
+                    </li>
+                    <li>
+                        <svg class="touch-svg" viewBox="0 0 240 120" aria-hidden="true">
+                            <path class="t-rule" d="M12 96 H228"/>
+                            <rect class="t-bar" x="18" y="56" width="20" height="40"/><rect class="t-bar t-d1" x="48" y="40" width="20" height="56"/><rect class="t-bar" x="78" y="90" width="20" height="6"/><rect class="t-bar t-bar--on t-d2" x="108" y="26" width="20" height="70"/><rect class="t-bar t-d1" x="138" y="64" width="20" height="32"/><rect class="t-bar t-d2" x="168" y="46" width="20" height="50"/><rect class="t-bar" x="198" y="90" width="20" height="6"/>
+                            <text class="t-lab" x="28" y="112" text-anchor="middle">M</text><text class="t-lab" x="58" y="112" text-anchor="middle">T</text><text class="t-lab" x="88" y="112" text-anchor="middle">W</text><text class="t-lab" x="118" y="112" text-anchor="middle">T</text><text class="t-lab" x="148" y="112" text-anchor="middle">F</text><text class="t-lab" x="178" y="112" text-anchor="middle">S</text><text class="t-lab" x="208" y="112" text-anchor="middle">S</text>
+                        </svg>
+                        <b>Weekly stats</b>
+                        <span>Across lifts, exertion, measurements and records.</span>
+                    </li>
+                </ol>
+                <h3 class="sub">What E1RM is</h3>
+                <p>E1RM is an estimated one-rep max. The app uses the Epley formula, <code>weight &times; (1 + reps / 30)</code>, to turn every set into one number. Beat your best on that number and it counts as a PR.</p>
                 <p>This is the same calculation the server runs when a set is saved. Try it.</p>
                 <div class="calc" data-calc>
                     <div class="calc-inputs">
@@ -83,14 +136,13 @@
                     </div>
                     <div class="calc-out" aria-live="polite"><b data-calc-out>262.5</b><span data-calc-line></span></div>
                 </div>
-                <p>(For the record, 225 for 5 wins, 262.5 to 259.7. Closer than you&rsquo;d guess.)</p>
+                <p>225 for 5 comes out to 262.5. 205 for 8 comes out to 259.7. Without the number I couldn&rsquo;t tell you which set was better.</p>
             </section>
 
             <section class="case-section" id="plan">
                 <p class="micro">Goals into plans</p>
                 <h2 class="section-title">A goal is not a plan.</h2>
-                <p>&ldquo;Squat 365&rdquo; is a goal. It tells me nothing about what to do on a Tuesday. I believe this is where most fitness apps quietly give up: they will happily store your goal and then leave the hard part to you.</p>
-                <p>So I built the rest of the chain, and it runs across two apps.</p>
+                <p>&ldquo;Squat 365&rdquo; is a goal. It doesn&rsquo;t tell me what to do on a Tuesday. I wanted the app to help me plan towards the number, so the goal turns into a weekly rate, the rate turns into a week of training, and what I actually did gets checked against it. That runs across two apps.</p>
                 <div class="loop">
                     <figure>
                         <div class="device-body"><div class="device-screen"><img src="/images/work/arise/goal-detail.webp" alt="ARISE goal tracking: current estimated max against the target, weeks remaining and the weekly gain required" width="804" height="1748" loading="lazy"></div></div>
@@ -121,7 +173,7 @@
                 <h3 class="sub">Why a second app?</h3>
                 <p>The calendar is a web app that lives on my home screen next to ARISE. It logs into the same backend, pulls what I actually did, and lays it over what I planned to do. I could have crammed it into the iOS app. I didn&rsquo;t, because a training plan changes weekly and I wanted to edit one file and push, not ship a build.</p>
                 <p>To be clear about where the line is today: the iOS app owns the goal, the weekly pace check and a daily nudge. The week-by-week plan lives in the calendar.</p>
-                <p>My favorite verdict is the one that tells me to slow down. If my mileage ramps faster than the plan, the strip reads <code>AHEAD &middot; EASE UP</code>. Obviously that sounds backwards for a motivation app. But I got hurt in 2024 doing exactly that, and nothing I owned said a word.</p>
+                <p>The strip can also tell me to slow down. If my mileage ramps faster than the plan, it reads <code>AHEAD &middot; EASE UP</code>.</p>
                 <div class="shots">
                     <figure>
                         <div class="device-body"><div class="device-screen"><img src="/images/work/arise/goal-setup-exercise.webp" alt="ARISE app, pick the lift screen" width="804" height="1748" loading="lazy"></div></div>
@@ -145,10 +197,10 @@
             <section class="case-section" id="wearables">
                 <p class="micro">WHOOP and Apple Watch</p>
                 <h2 class="section-title">The watch does the logging.</h2>
-                <p>The best data is the data you didn&rsquo;t have to enter. I already wear a WHOOP and an Apple Watch, and both of them know more about my workout than I could ever type. So ARISE listens to both.</p>
+                <p>I didn&rsquo;t want to enter anything a device already knows. The app integrates with both my WHOOP and my Apple Watch, and each one fills in a different part of the record.</p>
                 <div class="pulse" data-pulse></div>
                 <p class="pulse-caption">An illustration of the idea. The watch records heart rate all session. The app knows when each set started and ended, so every sample inside that window belongs to that set. Average and peak, per set.</p>
-                <p>Why bother? Because the same set at a lower heart rate is progress too, and no amount of staring at weight and reps will show it to you.</p>
+                <p>The same set at a lower heart rate is progress too, and weight and reps alone don&rsquo;t show it.</p>
                 <div class="sources">
                     <div>
                         <p class="micro">Source one</p>
@@ -183,15 +235,15 @@
                         <figcaption><b>Sources</b>Apple Health and WHOOP, connected once.</figcaption>
                     </figure>
                 </div>
-                <h3 class="sub">One number for &ldquo;should I go hard today?&rdquo;</h3>
+                <h3 class="sub">Condition</h3>
                 <p>All of it rolls up into Condition, the gauge on the home screen. Recovery is 30% of the score, muscle freshness 25%, sleep 15%, and training load, resting heart rate and HRV split the rest.</p>
-                <p>So what happens if you don&rsquo;t own a watch? This was the part I had to be careful with. A missing input doesn&rsquo;t count as a zero. It hands its weight to the inputs you do have, so the score still means something on day one with nothing connected.</p>
+                <p>If an input is missing, say there is no watch connected, it doesn&rsquo;t count as a zero. Its weight goes to the inputs that are there, so the score still works with nothing connected.</p>
             </section>
 
             <section class="case-section">
                 <p class="micro">How it is built</p>
-                <h2 class="section-title">The phone renders. The server decides.</h2>
-                <p>XP, rank, one-rep max and PRs are all computed on the server. The phone never decides what a workout was worth. Here&rsquo;s why: if both sides do the math, sooner or later they disagree, and then which one is right?</p>
+                <h2 class="section-title">One server does the math.</h2>
+                <p>XP, rank, one-rep max and PRs are all computed on the server. Because the phone doesn&rsquo;t have to compute what a workout was worth, we have a consistent measurement across the board.</p>
                 <div class="system">
                     <svg viewBox="0 0 1040 300" role="img" aria-label="System diagram: WHOOP, Apple Watch and gym app screenshots feed the iOS app and the backend. The backend on Railway uses Postgres and Claude Vision, and serves the training calendar and an owner console.">
                         <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 0 L8 4 L0 8z"/></marker></defs>
@@ -212,36 +264,38 @@
                         <path class="wire" marker-end="url(#ah)" d="M780 170 C830 170 820 262 866 262"/>
                     </svg>
                 </div>
-                <p>The screenshot path is the one I&rsquo;m proudest of. Nobody switches apps if switching means retyping two years of workouts. So you hand ARISE a screenshot from whatever you already use, Claude reads the exercises, sets, reps and weights, and you fix anything it got wrong before it saves.</p>
+                <dl class="parts">
+                    <div><dt>iOS app</dt><dd>SwiftUI, about 31,000 lines. It logs workouts, shows progress and reads Apple Health. It sends what happened to the server and displays what comes back.</dd></div>
+                    <div><dt>Backend</dt><dd>FastAPI and Postgres, hosted on Railway. 127 endpoints, 1,026 tests and 51 database migrations. A push to the main branch deploys it.</dd></div>
+                    <div><dt>Screenshots</dt><dd>The image goes to the server, Claude reads the exercises, sets, reps and weights, and each exercise is matched to the catalog. I see the result and can edit it before it saves.</dd></div>
+                    <div><dt>WHOOP</dt><dd>Connected once from the app. After that the server pulls workouts, recovery and sleep on its own and matches each workout to the session I logged by time.</dd></div>
+                    <div><dt>Apple Watch</dt><dd>The phone reads runs and heart rate from Apple Health and sends them up. Runs become their own sessions. Heart rate gets attached to the sets it happened during.</dd></div>
+                    <div><dt>Training Calendar</dt><dd>A plain web app with the same login. It asks the server what I did this week and lays it over the plan.</dd></div>
+                    <div><dt>Spending limit</dt><dd>Every screenshot scan is a paid call to a vision model, so there is a daily ceiling across all users. Past it, the app says to try again later and nobody loses a scan.</dd></div>
+                </dl>
             </section>
 
             <section class="case-section">
-                <p class="micro">What went wrong</p>
-                <h2 class="section-title">Three things that broke.</h2>
-                <p>Anyone can list features. I think you learn more about how someone builds from what broke and what they changed afterward.</p>
+                <p class="micro">The hard parts</p>
+                <h2 class="section-title">Things that annoyed me to build.</h2>
                 <div class="stories">
                     <article class="story">
                         <span class="e-no">01</span>
                         <div>
-                            <h3>The build was green. The code was wrong.</h3>
-                            <p>The iOS app keeps its own copy of what the server sends back. I added the heart rate import, the build passed, and nineteen checks passed with it. It was still wrong. The app was missing a field the server sends and expecting one the server never sends.</p>
-                            <p>How did that get through? Every check compared the app against my description of the server, not against the server. The description was wrong, so everything agreed with it. Now any change that crosses that boundary gets compared against the real thing on the other side. No exceptions for small ones, because this one was small.</p>
+                            <h3>Supersets kept crashing the app after I submitted a workout.</h3>
+                            <p>The app crashed every time I finished a workout and submitted it. The first hypothesis was the server, that it was sending back something the app couldn&rsquo;t read. It turned out that wasn&rsquo;t what was breaking. The backend tests passed and the response read in fine.</p>
+                            <p>What was actually breaking was on the screen. Every row on the logging screen was tied to its position in a list, as in &ldquo;the third exercise.&rdquo; Submitting empties that list while the rows are still showing, so a row would go looking for a third exercise that was no longer there. Supersets were the worst case because a superset row was two positions deep: which exercise, then which round.</p>
+                            <p>The fix was to tie every row to an id and not a position. After that it continued to break, and the reason was embarrassing. The fix had been written and never merged, so every new build still had the old code.</p>
+                            <p>It&rsquo;s merged now, along with a check that rejects the old pattern before it can get back in. That check found the same bug in two more places in the screenshot editor.</p>
                         </div>
                     </article>
                     <article class="story">
                         <span class="e-no">02</span>
                         <div>
-                            <h3>I shipped a feature that spends my money.</h3>
-                            <p>Every screenshot scan is a paid call to a vision model. Each user gets a limited number of scans, which sounds like enough protection. It isn&rsquo;t. The thing I was actually afraid of was everyone at once: a bug or a bad actor running up the bill while I slept.</p>
-                            <p>So there&rsquo;s a daily ceiling across all users, checked before anyone&rsquo;s scan is counted. Past it, the app says try again later, nobody loses a scan, and I get one alert. Maybe I&rsquo;m paranoid. But the worst day now has a price, and I know what it is.</p>
-                        </div>
-                    </article>
-                    <article class="story">
-                        <span class="e-no">03</span>
-                        <div>
-                            <h3>A deploy said it worked and changed nothing.</h3>
-                            <p>The production database once recorded a change as applied when it had never actually run. Every deploy after that went green against a database that didn&rsquo;t match the code.</p>
-                            <p>The tempting fix was to log in and patch it by hand. I didn&rsquo;t, because a fix nobody can replay isn&rsquo;t really a fix. I wrote a correction that checks what the database really looks like first and is safe to run twice.</p>
+                            <h3>Getting workout data from screenshots was inconsistent at the start.</h3>
+                            <p>The first problem was dates. The app kept putting WHOOP workouts on the wrong day. The first hypothesis was the prompt, so I rewrote it to tell the model exactly where on the screen to look for the date. It still got dates wrong. Then I tried reading the date from the photo&rsquo;s own metadata, which was better and still not reliable. What worked was a date picker. I pick the day, and the app uses my answer over the model&rsquo;s guess.</p>
+                            <p>Later, every upload started failing outright, and I assumed the prompt again. It wasn&rsquo;t the prompt. The app was labeling every image as a JPEG because of how it named the file, but the photo picker often hands back a PNG, and the model rejects an image whose label doesn&rsquo;t match its contents.</p>
+                            <p>The secret to processing the screenshot was actually to look at the file itself to see what type it is, and not trust the name. After fixing that it started working far more consistently.</p>
                         </div>
                     </article>
                 </div>
@@ -249,10 +303,9 @@
 
             <section class="case-section">
                 <p class="micro">What is next</p>
-                <h2 class="section-title">People who aren&rsquo;t me.</h2>
-                <p>So far the app has one very demanding user. The App Store submission is the next step, and most of what remains is Apple&rsquo;s paperwork.</p>
-                <p>After that comes the piece I care most about: the app writing the plan itself. Today I write the training plan and the software keeps me honest. I believe the better product is one that looks at your goal, your last session and how recovered you are, and tells you what to lift today.</p>
-                <p>Half of that already exists. The server can turn a plan into concrete sets with a reason attached to each one, and it has a guard against doing too much too soon. The iPhone screens for it don&rsquo;t exist yet. That&rsquo;s the next build.</p>
+                <h2 class="section-title">The App Store, then the plan.</h2>
+                <p>So far I&rsquo;m the only user. The App Store submission is the next step.</p>
+                <p>After that I want the app to write the plan itself. Today I write the training plan and the calendar tracks it. The server can already turn a plan into concrete sets, and it has a guard against doing too much too soon. The iPhone screens for it don&rsquo;t exist yet.</p>
             </section>
 
             <div class="case-next">

@@ -1369,3 +1369,114 @@ a.inline:hover {
     .pulse-label { font-size: 13px; letter-spacing: 0.08em; }
     .pulse-num { font-size: 16px; }
 }
+
+/* Small touches: five looping vignettes */
+.touches {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s4);
+    margin-top: var(--s5);
+}
+
+@media (max-width: 900px) {
+    .touches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .touches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.touches li {
+    display: flex;
+    flex-direction: column;
+}
+
+.touches b {
+    margin-top: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.touches span {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+}
+
+.touch-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--hairline);
+    background: var(--tint);
+}
+
+.touch-svg .t-box { fill: var(--canvas); stroke: var(--hairline); }
+.touch-svg .t-rule { fill: none; stroke: var(--hairline); }
+.touch-svg .t-lab { font-family: var(--font-display); font-size: 9px; font-weight: 500; letter-spacing: 0.14em; fill: var(--ink-faint); }
+.touch-svg .t-txt { font-family: var(--font-display); font-size: 12px; font-weight: 500; fill: var(--ink); }
+.touch-svg .t-big { font-family: var(--font-display); font-size: 30px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.touch-svg .t-acc { fill: var(--accent); }
+.touch-svg .t-line,
+.touch-svg .t-tick { fill: none; stroke: var(--ink-faint); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.touch-svg .t-tick,
+.touch-svg .t-acc-s { stroke: var(--accent); }
+.touch-svg .t-dot { fill: var(--accent); animation: touch-blink 1s steps(2, start) infinite; }
+.touch-svg .t-chip { fill: var(--accent); }
+.touch-svg .t-chiptxt { font-family: var(--font-display); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; fill: var(--canvas); }
+.touch-svg .t-bar { fill: var(--bar); transform-box: fill-box; transform-origin: bottom; animation: touch-grow 7s ease-out infinite both; }
+.touch-svg .t-bar--on { fill: var(--accent); }
+.touch-svg .t-draw { stroke-dasharray: 1; animation: touch-draw 7s ease-out infinite both; }
+.touch-svg .t-in { animation: touch-in 7s ease-out infinite both; }
+.touch-svg .t-d1 { animation-delay: 0.5s; }
+.touch-svg .t-d2 { animation-delay: 1s; }
+.touch-svg .t-d3 { animation-delay: 1.6s; }
+
+@keyframes touch-draw { 0%, 6% { stroke-dashoffset: 1; } 26%, 100% { stroke-dashoffset: 0; } }
+@keyframes touch-in { 0%, 8% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes touch-grow { 0%, 6% { transform: scaleY(0); } 24%, 100% { transform: scaleY(1); } }
+@keyframes touch-blink { to { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .touch-svg .t-bar,
+    .touch-svg .t-draw,
+    .touch-svg .t-in,
+    .touch-svg .t-dot { animation: none; }
+}
+
+/* How it is built: one row per part */
+.parts {
+    margin-top: var(--s5);
+    border-top: 1px solid var(--hairline);
+}
+
+.parts > div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--s4);
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.parts dt {
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 0.3rem;
+}
+
+.parts dd {
+    max-width: 62ch;
+    color: var(--ink-soft);
+}
+
+@media (max-width: 560px) {
+    .parts > div { grid-template-columns: 1fr; gap: 0.25rem; }
+}
