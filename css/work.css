@@ -50,11 +50,6 @@ html[data-theme="dark"] {
     line-height: 1.6;
 }
 
-.meta span + span::before {
-    content: '\00B7';
-    margin: 0 0.75em;
-}
-
 /* --------------------------------------------------------------------------
    The ledger: one bar per week, stacked by project
    -------------------------------------------------------------------------- */
@@ -126,7 +121,8 @@ html[data-theme="dark"] {
     font-size: 0.6875rem;
     line-height: 1.5;
     letter-spacing: 0.02em;
-    white-space: nowrap;
+    width: max-content;
+    max-width: min(100%, 22rem);
     pointer-events: none;
     opacity: 0;
     transform: translate(-50%, -110%);
@@ -308,60 +304,6 @@ html[data-theme="dark"] {
     height: 100%;
     object-fit: cover;
     object-position: top;
-    opacity: 0;
-    transition: opacity 350ms ease;
-}
-
-.device-screen img.is-on {
-    opacity: 1;
-}
-
-.device-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 0.25rem;
-    margin-top: var(--s3);
-}
-
-.device-tab {
-    min-height: 44px;
-    padding: 0 0.625rem;
-    background: none;
-    border: 0;
-    -webkit-appearance: none;
-    appearance: none;
-    cursor: pointer;
-    touch-action: manipulation;
-    font-family: var(--font-display);
-    font-size: 0.625rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-}
-
-.device-tab:hover,
-.device-tab[aria-selected="true"] {
-    color: var(--ink);
-}
-
-.device-tab[aria-selected="true"] {
-    box-shadow: 0 -1px 0 var(--accent) inset;
-}
-
-.device-tab:active {
-    transform: scale(0.95);
-}
-
-.device-note {
-    margin-top: var(--s2);
-    text-align: center;
-    font-size: 0.875rem;
-    font-style: italic;
-    color: var(--ink-faint);
-    min-height: 3em;
-    line-height: 1.5;
 }
 
 /* --------------------------------------------------------------------------
@@ -577,8 +519,7 @@ a.project-row:hover .p-name {
     padding: var(--s6) 0 0;
 }
 
-.case-section > p,
-.case-section > ul {
+.case-section > p {
     max-width: 62ch;
     color: var(--ink-soft);
 }
@@ -587,68 +528,9 @@ a.project-row:hover .p-name {
     margin-top: 1rem;
 }
 
-.case-section > ul {
-    margin-top: 1rem;
-    padding-left: 1.1rem;
-}
-
-.case-section li + li {
-    margin-top: 0.5rem;
-}
-
 .case-section strong {
     color: var(--ink);
     font-weight: 500;
-}
-
-.screens {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(200px, 232px);
-    gap: var(--s4);
-    margin-top: var(--s5);
-    padding-bottom: var(--s3);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-}
-
-.screens figure {
-    scroll-snap-align: start;
-}
-
-.screens .device-body {
-    padding: 7px;
-    border-radius: 36px;
-}
-
-.screens .device-screen {
-    border-radius: 30px;
-}
-
-.screens img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-}
-
-.screens figcaption {
-    margin-top: var(--s3);
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-}
-
-.screens figcaption b {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 0.625rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 0.25rem;
 }
 
 /* System diagram */
@@ -815,7 +697,7 @@ a.project-row:hover .p-name {
     }
 
     .device {
-        max-width: 260px;
+        max-width: 300px;
     }
 
     .method-grid {
@@ -871,7 +753,6 @@ a.project-row:hover .p-name {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .device-screen img,
     .ledger-svg .wk rect {
         transition: none;
     }
@@ -895,11 +776,570 @@ a.project-row:hover .p-name {
     }
 
     .ledger-svg text {
-        font-size: 16px;
-        letter-spacing: 0.08em;
+        font-size: 26px;
+        letter-spacing: 0.04em;
     }
 
     .ledger-svg text:nth-of-type(even) {
         display: none;
     }
+}
+
+/* --------------------------------------------------------------------------
+   The phone you can use: captures stacked as layers, tap targets on top
+   -------------------------------------------------------------------------- */
+
+.proto-screen {
+    cursor: default;
+    isolation: isolate;
+}
+
+.proto-layer {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+}
+
+.proto-layer img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.proto-layer.is-on,
+.proto-layer.is-in,
+.proto-layer.is-out {
+    visibility: visible;
+}
+
+.proto-layer.is-in { z-index: 2; }
+.proto-layer.is-out { z-index: 1; }
+.proto-layer.is-out .proto-hot,
+.proto-layer.is-in .proto-hot { pointer-events: none; }
+
+.proto-layer.is-in.is-fade { animation: proto-fade 300ms ease both; }
+.proto-layer.is-in.is-push { animation: proto-push 380ms cubic-bezier(0.22, 0.8, 0.24, 1) both; box-shadow: -18px 0 40px rgba(0, 0, 0, 0.5); }
+.proto-layer.is-out.is-push { animation: proto-recede 380ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+.proto-layer.is-out.is-pop { z-index: 3; animation: proto-pop 340ms cubic-bezier(0.4, 0, 0.6, 1) both; box-shadow: -18px 0 40px rgba(0, 0, 0, 0.5); }
+.proto-layer.is-in.is-pop { animation: proto-return 340ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+
+.proto-layer.is-in.is-down { animation: proto-in-down 360ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+.proto-layer.is-out.is-down { animation: proto-out-down 360ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+.proto-layer.is-in.is-up { animation: proto-in-up 360ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+.proto-layer.is-out.is-up { animation: proto-out-up 360ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+
+@keyframes proto-in-down { from { transform: translateY(38%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes proto-out-down { from { transform: none; opacity: 1; } to { transform: translateY(-38%); opacity: 0; } }
+@keyframes proto-in-up { from { transform: translateY(-38%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes proto-out-up { from { transform: none; opacity: 1; } to { transform: translateY(38%); opacity: 0; } }
+@keyframes proto-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes proto-push { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes proto-recede { from { transform: none; opacity: 1; } to { transform: translateX(-24%); opacity: 0.5; } }
+@keyframes proto-pop { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes proto-return { from { transform: translateX(-24%); opacity: 0.5; } to { transform: none; opacity: 1; } }
+
+.proto-hot {
+    position: absolute;
+    z-index: 4;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.proto-hot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 1.5px rgba(120, 225, 255, 0.9), 0 0 18px rgba(0, 212, 255, 0.45);
+    background: rgba(0, 212, 255, 0.08);
+    opacity: 0;
+    transition: opacity 160ms ease;
+}
+
+.proto-hot:hover::after,
+.proto-hot:focus-visible::after { opacity: 0.7; }
+.proto-hot:active::after { opacity: 1; background: rgba(0, 212, 255, 0.2); }
+.proto-hot:focus-visible { outline: none; }
+
+/* before the first tap, the targets breathe so nobody mistakes this for a picture */
+[data-proto]:not(.is-touched) .proto-layer.is-on .proto-hot::after {
+    animation: proto-invite 2.8s ease-in-out 1.2s 3 both;
+}
+@keyframes proto-invite { 0%, 100% { opacity: 0; } 50% { opacity: 0.6; } }
+
+/* a missed tap shows every target once (after the invite so it wins) */
+[data-proto].is-flash .proto-layer.is-on .proto-hot::after { animation: proto-flash 900ms ease both; }
+@keyframes proto-flash { 0%, 100% { opacity: 0; } 25%, 60% { opacity: 0.85; } }
+
+.proto-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-top: var(--s3);
+    min-height: 44px;
+}
+
+.proto-bar .micro b {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.proto-reset {
+    min-height: 44px;
+    padding: 0 0.25rem;
+    background: none;
+    border: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    visibility: hidden;
+}
+
+.is-deep .proto-reset { visibility: visible; }
+.proto-reset:hover { color: var(--accent); }
+.proto-reset:active { transform: scale(0.95); }
+
+.proto-invite {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .proto-layer.is-in,
+    .proto-layer.is-out,
+    .proto-hot::after { animation: none !important; }
+}
+
+.proto-bar .micro,
+.proto-reset {
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Case study hero with the phone beside the title
+   -------------------------------------------------------------------------- */
+
+.case-hero {
+    padding-top: var(--s5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+    padding-bottom: var(--s6);
+}
+
+.case-hero .case-head {
+    padding-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Goal to plan: two devices and the line between them
+   -------------------------------------------------------------------------- */
+
+.loop {
+    display: grid;
+    grid-template-columns: minmax(0, 290px) minmax(0, 1fr) minmax(0, 290px);
+    gap: var(--s4);
+    align-items: center;
+    margin-top: var(--s5);
+}
+
+.loop figure figcaption,
+.shots figcaption {
+    margin-top: var(--s3);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.loop figcaption b,
+.shots figcaption b {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.loop .device-body,
+.shots .device-body {
+    padding: 7px;
+    border-radius: 38px;
+}
+
+.loop .device-screen,
+.shots .device-screen {
+    border-radius: 31px;
+}
+
+.loop-wire {
+    align-self: center;
+    text-align: center;
+}
+
+.loop-wire svg {
+    display: block;
+    width: 100%;
+    height: 56px;
+    overflow: visible;
+}
+
+.loop-wire .track {
+    stroke: var(--hairline);
+    stroke-width: 1;
+    fill: none;
+}
+
+.loop-wire .beam {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 0.08 0.92;
+    fill: none;
+    animation: beam 2.6s linear infinite;
+}
+
+.loop-wire .beam--back {
+    animation-direction: reverse;
+    animation-duration: 3.4s;
+    opacity: 0.55;
+}
+
+@keyframes beam {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+.loop-steps {
+    list-style: none;
+    margin-top: var(--s3);
+    display: grid;
+    gap: 0.875rem;
+    text-align: left;
+}
+
+.loop-steps li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.loop-steps .e-no {
+    grid-area: auto;
+    padding-top: 0.35rem;
+}
+
+.loop-steps b {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+/* the calendar's own verdict line, set large */
+.verdict {
+    margin-top: var(--s5);
+    padding: var(--s4) 0;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: clamp(0.875rem, 2.2vw, 1.25rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+}
+
+.verdict span + span::before {
+    content: '\00B7';
+    margin-right: 1.25rem;
+    color: var(--ink-faint);
+}
+
+.verdict .is-call {
+    color: var(--accent);
+}
+
+.verdict-note {
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    max-width: 62ch;
+}
+
+/* live web app in a frame */
+.live-frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #0d1117;
+}
+
+.live-frame iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 390px;
+    border: 0;
+    transform-origin: 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   Wearables: the heartbeat that draws itself
+   -------------------------------------------------------------------------- */
+
+.pulse {
+    margin-top: var(--s5);
+}
+
+.pulse-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.pulse-grid {
+    stroke: var(--hairline);
+    stroke-width: 1;
+    stroke-dasharray: 2 6;
+}
+
+.pulse-axis,
+.pulse-label {
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    fill: var(--ink-faint);
+}
+
+.pulse-num {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    fill: var(--ink);
+}
+
+.pulse-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.pulse-set {
+    opacity: 0;
+}
+
+.pulse-set rect {
+    fill: var(--accent);
+    opacity: 0.13;
+}
+
+.is-live .pulse-line {
+    animation: pulse-draw 2.6s cubic-bezier(0.4, 0, 0.3, 1) 0.3s forwards;
+}
+
+.is-live .pulse-set {
+    animation: pulse-set 500ms ease forwards;
+}
+
+@keyframes pulse-draw { to { stroke-dashoffset: 0; } }
+@keyframes pulse-set { to { opacity: 1; } }
+
+.pulse-caption {
+    margin-top: var(--s2);
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--ink-faint);
+}
+
+.sources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5);
+    margin-top: var(--s5);
+}
+
+.sources h3 {
+    font-family: var(--font-body);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    margin: 0.5rem 0;
+}
+
+.sources p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 220px));
+    gap: var(--s4);
+    margin-top: var(--s5);
+}
+
+.case-section blockquote {
+    margin: var(--s4) 0;
+    padding-left: var(--s4);
+    border-left: 1px solid var(--accent);
+    max-width: 56ch;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--ink);
+}
+
+.case-section blockquote cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.case-section h3.sub {
+    font-family: var(--font-body);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    margin: var(--s4) 0 0.5rem;
+}
+
+@media (max-width: 860px) {
+    .case-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .loop {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .loop-wire {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .loop-wire svg {
+        display: none;
+    }
+
+    .sources {
+        grid-template-columns: 1fr;
+        gap: var(--s4);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loop-wire .beam { animation: none; }
+    .pulse-line { stroke-dashoffset: 0; animation: none !important; }
+    .pulse-set { opacity: 1; animation: none !important; }
+}
+
+a.inline {
+    color: var(--ink);
+    box-shadow: 0 -1px 0 var(--accent) inset;
+}
+
+a.inline:hover {
+    color: var(--accent);
+}
+
+/* Links that are also tap targets */
+.index-head a.micro,
+.case-head .micro a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.btn,
+.text-link {
+    touch-action: manipulation;
+}
+
+.proto-screen:focus {
+    outline: none;
+}
+
+/* The system diagram keeps its size and scrolls sideways on small screens */
+.system {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 760px) {
+    .system svg {
+        min-width: 720px;
+    }
+}
+
+/* One device per row on phones, so the live calendar is big enough to use */
+@media (max-width: 560px) {
+    .loop {
+        grid-template-columns: 1fr;
+    }
+
+    .loop figure {
+        width: 100%;
+        max-width: 300px;
+        justify-self: center;
+    }
+
+    .loop-wire {
+        grid-row: auto;
+    }
+
+    .pulse-axis,
+    .pulse-label { font-size: 13px; letter-spacing: 0.08em; }
+    .pulse-num { font-size: 16px; }
+}
+
+/* scroll stand-ins: a quiet chevron instead of an outline */
+.proto-hot--scroll::after {
+    box-shadow: none;
+    background: linear-gradient(to bottom, transparent, rgba(0, 212, 255, 0.14));
+}
+
+.proto-hot--scroll[data-scroll="up"]::after {
+    background: linear-gradient(to top, transparent, rgba(0, 212, 255, 0.14));
 }

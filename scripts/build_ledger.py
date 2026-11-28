@@ -15,7 +15,7 @@ import subprocess
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 ROOT = Path(os.environ.get("PROJECTS_ROOT", "~/Desktop/AI")).expanduser()
 OUT = Path(__file__).resolve().parent.parent / "js" / "ledger-data.js"
@@ -61,6 +61,7 @@ def monorepo_commits() -> List[Tuple[str, str]]:
     tops: List[str] = []
 
     def flush() -> None:
+        """Credit the commit collected so far to the first project it touched."""
         if day is None:
             return
         for prefix, key in MONOREPO_PATHS:
@@ -100,11 +101,13 @@ def main() -> None:
         commits += repo_commits(path, key)
 
     by_week: Dict[str, Counter] = defaultdict(Counter)
-    days: Dict[str, set] = defaultdict(set)
+    days: Dict[str, Set[str]] = defaultdict(set)
     for day, key in commits:
         by_week[key][week_start(day)] += 1
         days[key].add(day)
 
+    if not commits:
+        raise SystemExit(f"no commits found under {ROOT} since {SINCE}")
     first = min(week_start(d) for d, _ in commits)
     last = max(week_start(d) for d, _ in commits)
     weeks: List[date] = []

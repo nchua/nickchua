@@ -1,0 +1,1268 @@
+{
+ "home.png": [
+  {
+   "label": "Condition gauge",
+   "x": 60,
+   "y": 693,
+   "w": 1086,
+   "h": 879,
+   "goesTo": "condition"
+  },
+  {
+   "label": "System Directive card",
+   "x": 60,
+   "y": 1620,
+   "w": 1086,
+   "h": 264,
+   "goesTo": "directive"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "home-wearable.png": [
+  {
+   "label": "Condition gauge",
+   "x": 60,
+   "y": 693,
+   "w": 1086,
+   "h": 939,
+   "goesTo": "condition"
+  },
+  {
+   "label": "System Directive card",
+   "x": 60,
+   "y": 1677,
+   "w": 1086,
+   "h": 267,
+   "goesTo": "directive"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "home-power-levels.png": [
+  {
+   "label": "Hunter Condition row",
+   "x": 60,
+   "y": 180,
+   "w": 1086,
+   "h": 348,
+   "goesTo": "condition"
+  },
+  {
+   "label": "System Directive card",
+   "x": 60,
+   "y": 576,
+   "w": 1086,
+   "h": 267,
+   "goesTo": "directive"
+  },
+  {
+   "label": "BEGIN HUNT",
+   "x": 120,
+   "y": 1347,
+   "w": 663,
+   "h": 138,
+   "goesTo": "log-start"
+  },
+  {
+   "label": "SCAN",
+   "x": 813,
+   "y": 1344,
+   "w": 273,
+   "h": 144,
+   "goesTo": "log-start"
+  },
+  {
+   "label": "Weekly Report row",
+   "x": 120,
+   "y": 1524,
+   "w": 966,
+   "h": 90,
+   "goesTo": "weekly-report"
+  },
+  {
+   "label": "Details",
+   "x": 1014,
+   "y": 1698,
+   "w": 138,
+   "h": 72,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "weekly-report.png": [
+  {
+   "label": "Close",
+   "x": 1026,
+   "y": 234,
+   "w": 132,
+   "h": 132,
+   "goesTo": "home-power-levels"
+  }
+ ],
+ "condition.png": [
+  {
+   "label": "Done",
+   "x": 957,
+   "y": 237,
+   "w": 201,
+   "h": 129,
+   "goesTo": "home-wearable"
+  }
+ ],
+ "condition-biometrics.png": [
+  {
+   "label": "Done",
+   "x": 957,
+   "y": 237,
+   "w": 201,
+   "h": 129,
+   "goesTo": "home-wearable"
+  }
+ ],
+ "directive.png": [
+  {
+   "label": "Done",
+   "x": 957,
+   "y": 237,
+   "w": 201,
+   "h": 129,
+   "goesTo": "home-wearable"
+  }
+ ],
+ "progress.png": [
+  {
+   "label": "Segment: Power",
+   "x": 54,
+   "y": 462,
+   "w": 243,
+   "h": 105,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Segment: Exertion",
+   "x": 315,
+   "y": 441,
+   "w": 267,
+   "h": 144,
+   "goesTo": "exertion"
+  },
+  {
+   "label": "Segment: Vessel",
+   "x": 600,
+   "y": 462,
+   "w": 267,
+   "h": 105,
+   "goesTo": "bodyweight"
+  },
+  {
+   "label": "Segment: Records",
+   "x": 885,
+   "y": 441,
+   "w": 267,
+   "h": 144,
+   "goesTo": "prs"
+  },
+  {
+   "label": "Goals row",
+   "x": 48,
+   "y": 654,
+   "w": 1110,
+   "h": 150,
+   "goesTo": "goals"
+  },
+  {
+   "label": "Barbell Back Squat card",
+   "x": 48,
+   "y": 1128,
+   "w": 1110,
+   "h": 594,
+   "goesTo": "lift-detail-e1rm"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "lift-detail-e1rm.png": [
+  {
+   "label": "Back: Power Analysis",
+   "x": 54,
+   "y": 240,
+   "w": 396,
+   "h": 72,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "exertion.png": [
+  {
+   "label": "Segment: Power",
+   "x": 54,
+   "y": 462,
+   "w": 243,
+   "h": 105,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Segment: Exertion",
+   "x": 315,
+   "y": 441,
+   "w": 267,
+   "h": 144,
+   "goesTo": "exertion"
+  },
+  {
+   "label": "Segment: Vessel",
+   "x": 600,
+   "y": 462,
+   "w": 267,
+   "h": 105,
+   "goesTo": "bodyweight"
+  },
+  {
+   "label": "Segment: Records",
+   "x": 885,
+   "y": 441,
+   "w": 267,
+   "h": 144,
+   "goesTo": "prs"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "exertion-zones.png": [
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "bodyweight.png": [
+  {
+   "label": "Segment: Power",
+   "x": 54,
+   "y": 462,
+   "w": 243,
+   "h": 105,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Segment: Exertion",
+   "x": 315,
+   "y": 441,
+   "w": 267,
+   "h": 144,
+   "goesTo": "exertion"
+  },
+  {
+   "label": "Segment: Vessel",
+   "x": 600,
+   "y": 462,
+   "w": 267,
+   "h": 105,
+   "goesTo": "bodyweight"
+  },
+  {
+   "label": "Segment: Records",
+   "x": 885,
+   "y": 441,
+   "w": 267,
+   "h": 144,
+   "goesTo": "prs"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "prs.png": [
+  {
+   "label": "Segment: Power",
+   "x": 54,
+   "y": 462,
+   "w": 243,
+   "h": 105,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Segment: Exertion",
+   "x": 315,
+   "y": 441,
+   "w": 267,
+   "h": 144,
+   "goesTo": "exertion"
+  },
+  {
+   "label": "Segment: Vessel",
+   "x": 600,
+   "y": 462,
+   "w": 267,
+   "h": 105,
+   "goesTo": "bodyweight"
+  },
+  {
+   "label": "Segment: Records",
+   "x": 885,
+   "y": 441,
+   "w": 267,
+   "h": 144,
+   "goesTo": "prs"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "goals.png": [
+  {
+   "label": "Close",
+   "x": 48,
+   "y": 237,
+   "w": 225,
+   "h": 129,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Edit (Barbell Back Squat)",
+   "x": 990,
+   "y": 1044,
+   "w": 150,
+   "h": 102,
+   "goesTo": "goal-edit-target"
+  },
+  {
+   "label": "Add goal (+)",
+   "x": 531,
+   "y": 2394,
+   "w": 144,
+   "h": 144,
+   "goesTo": "goal-setup"
+  }
+ ],
+ "goal-edit-target.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 234,
+   "w": 132,
+   "h": 132,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Continue",
+   "x": 60,
+   "y": 2331,
+   "w": 1086,
+   "h": 165,
+   "goesTo": "goal-edit-deadline"
+  }
+ ],
+ "goal-edit-deadline.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 234,
+   "w": 132,
+   "h": 132,
+   "goesTo": "goal-edit-target"
+  },
+  {
+   "label": "Continue",
+   "x": 60,
+   "y": 2349,
+   "w": 1086,
+   "h": 165,
+   "goesTo": "goal-detail"
+  }
+ ],
+ "goal-detail.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 234,
+   "w": 132,
+   "h": 132,
+   "goesTo": "goal-edit-deadline"
+  }
+ ],
+ "goal-setup.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 234,
+   "w": 132,
+   "h": 132,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Get Started",
+   "x": 60,
+   "y": 2295,
+   "w": 1086,
+   "h": 165,
+   "goesTo": "goal-setup-list"
+  }
+ ],
+ "goal-setup-list.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 234,
+   "w": 132,
+   "h": 132,
+   "goesTo": "goal-setup"
+  },
+  {
+   "label": "Add Goal card",
+   "x": 60,
+   "y": 792,
+   "w": 1086,
+   "h": 228,
+   "goesTo": "goal-setup-exercise"
+  }
+ ],
+ "goal-setup-exercise.png": [
+  {
+   "label": "Close (X)",
+   "x": 48,
+   "y": 264,
+   "w": 132,
+   "h": 132,
+   "goesTo": "goal-setup-list"
+  }
+ ],
+ "goal-setup-review.png": [],
+ "profile.png": [
+  {
+   "label": "VIEW ALL",
+   "x": 966,
+   "y": 1215,
+   "w": 192,
+   "h": 75,
+   "goesTo": "achievements"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "achievements.png": [
+  {
+   "label": "Done",
+   "x": 957,
+   "y": 237,
+   "w": 201,
+   "h": 129,
+   "goesTo": "profile"
+  }
+ ],
+ "wearables-settings.png": [
+  {
+   "label": "Apple Health row",
+   "x": 51,
+   "y": 1107,
+   "w": 1104,
+   "h": 174,
+   "goesTo": "apple-health"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "apple-health.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 186,
+   "w": 132,
+   "h": 132,
+   "goesTo": "wearables-settings"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "history.png": [
+  {
+   "label": "BEGIN HUNT",
+   "x": 60,
+   "y": 468,
+   "w": 528,
+   "h": 138,
+   "goesTo": "log-start"
+  },
+  {
+   "label": "SCAN",
+   "x": 618,
+   "y": 471,
+   "w": 528,
+   "h": 132,
+   "goesTo": "scan"
+  },
+  {
+   "label": "Calendar day 14",
+   "x": 975,
+   "y": 1242,
+   "w": 123,
+   "h": 114,
+   "goesTo": "history-run"
+  },
+  {
+   "label": "Leg Day card",
+   "x": 60,
+   "y": 1923,
+   "w": 1086,
+   "h": 366,
+   "goesTo": "workout-detail"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "history-run.png": [
+  {
+   "label": "BEGIN HUNT",
+   "x": 60,
+   "y": 468,
+   "w": 528,
+   "h": 138,
+   "goesTo": "log-start"
+  },
+  {
+   "label": "SCAN",
+   "x": 618,
+   "y": 471,
+   "w": 528,
+   "h": 132,
+   "goesTo": "scan"
+  },
+  {
+   "label": "Clear filter",
+   "x": 906,
+   "y": 705,
+   "w": 117,
+   "h": 69,
+   "goesTo": "history"
+  },
+  {
+   "label": "Running card",
+   "x": 60,
+   "y": 1929,
+   "w": 1086,
+   "h": 390,
+   "goesTo": "run-detail"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "workout-detail.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 186,
+   "w": 132,
+   "h": 132,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "workout-hr.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 186,
+   "w": 132,
+   "h": 132,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "run-detail.png": [
+  {
+   "label": "Back",
+   "x": 48,
+   "y": 186,
+   "w": 132,
+   "h": 132,
+   "goesTo": "history-run"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "log-start.png": [
+  {
+   "label": "Back",
+   "x": 42,
+   "y": 216,
+   "w": 168,
+   "h": 66,
+   "goesTo": "history"
+  },
+  {
+   "label": "BEGIN HUNT",
+   "x": 69,
+   "y": 1566,
+   "w": 1068,
+   "h": 174,
+   "goesTo": "log"
+  },
+  {
+   "label": "SCAN HUNT LOG",
+   "x": 72,
+   "y": 1833,
+   "w": 1062,
+   "h": 144,
+   "goesTo": "scan"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "log.png": [
+  {
+   "label": "Close (X) - abandon",
+   "x": 1038,
+   "y": 243,
+   "w": 120,
+   "h": 120,
+   "goesTo": "log-start"
+  },
+  {
+   "label": "+ ADD",
+   "x": 954,
+   "y": 1422,
+   "w": 204,
+   "h": 81,
+   "goesTo": "exercise-picker"
+  },
+  {
+   "label": "Tab: Status",
+   "x": 78,
+   "y": 2388,
+   "w": 267,
+   "h": 162,
+   "goesTo": "home"
+  },
+  {
+   "label": "Tab: Hunt",
+   "x": 345,
+   "y": 2388,
+   "w": 255,
+   "h": 162,
+   "goesTo": "history"
+  },
+  {
+   "label": "Tab: Power",
+   "x": 600,
+   "y": 2388,
+   "w": 261,
+   "h": 162,
+   "goesTo": "progress"
+  },
+  {
+   "label": "Tab: Hunter",
+   "x": 861,
+   "y": 2388,
+   "w": 270,
+   "h": 162,
+   "goesTo": "profile"
+  }
+ ],
+ "exercise-picker.png": [
+  {
+   "label": "Cancel",
+   "x": 48,
+   "y": 237,
+   "w": 252,
+   "h": 129,
+   "goesTo": "log"
+  },
+  {
+   "label": "Barbell Bench Press row",
+   "x": 48,
+   "y": 2022,
+   "w": 1110,
+   "h": 150,
+   "goesTo": "log"
+  }
+ ],
+ "scan.png": [
+  {
+   "label": "CANCEL",
+   "x": 48,
+   "y": 237,
+   "w": 285,
+   "h": 129,
+   "goesTo": "log-start"
+  }
+ ],
+ "calendar-plan.png": [
+  {
+   "label": "CONNECT FITNESS APP",
+   "x": 51,
+   "y": 699,
+   "w": 1068,
+   "h": 105,
+   "goesTo": "calendar-week"
+  }
+ ],
+ "calendar-week.png": [
+  {
+   "label": "Pace strip (expand report)",
+   "x": 51,
+   "y": 699,
+   "w": 1068,
+   "h": 105,
+   "goesTo": "calendar-report"
+  }
+ ],
+ "calendar-week-lifts.png": [],
+ "calendar-report.png": [
+  {
+   "label": "Pace strip (collapse report)",
+   "x": 51,
+   "y": 699,
+   "w": 1068,
+   "h": 105,
+   "goesTo": "calendar-week"
+  },
+  {
+   "label": "DISCONNECT",
+   "x": 600,
+   "y": 1971,
+   "w": 519,
+   "h": 105,
+   "goesTo": "calendar-plan"
+  }
+ ]
+}
