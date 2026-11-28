@@ -136,13 +136,39 @@
         });
     }
 
-    /* ---- The phone: real captures, real navigation ----
-       Tap targets are measured on the screenshots (scripts/build_proto.py).
+    /* ---- The phone: real captures, real navigation, real scrolling ----
+       Each screen is one full-length capture inside a scroll area. The top
+       chrome and the tab bar stay put above it, as they do in the app.
+       Tap targets are measured on the captures (scripts/build_proto.py).
        Tabs cross-fade, drilling in pushes from the right, going back pops. */
     function wireProto() {
         var P = window.ARISE_PROTO;
         var hosts = document.querySelectorAll('[data-proto]');
         if (!P || !hosts.length) { return; }
+
+        function place(node, r) {
+            node.style.left = r.x + '%'; node.style.top = r.y + '%';
+            node.style.width = r.w + '%'; node.style.height = r.h + '%';
+        }
+
+        function hotspot(h) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'proto-hot';
+            b.setAttribute('data-to', h.to);
+            b.setAttribute('aria-label', h.l);
+            place(b, h);
+            return b;
+        }
+
+        function capture(key, title) {
+            var img = document.createElement('img');
+            img.src = P.base + key + '.webp';
+            img.alt = title;
+            img.decoding = 'async';
+            img.draggable = false;
+            return img;
+        }
 
         hosts.forEach(function (host) {
             var screen = host.querySelector('[data-proto-screen]');
@@ -151,76 +177,109 @@
             var layers = {};
             var current = null;
             var busy = false;
-            var touched = false;
+            var nudged = false;
 
-            function layer(key) {
-                if (layers[key]) { return layers[key]; }
+            function build(key) {
                 var def = P.screens[key];
                 var wrap = document.createElement('div');
                 wrap.className = 'proto-layer';
                 wrap.setAttribute('data-key', key);
-                var img = document.createElement('img');
-                img.src = P.base + key + '.webp';
-                img.alt = 'ARISE app, ' + def.t + ' screen';
-                img.width = 804; img.height = 1748;
-                img.decoding = 'async';
-                wrap.appendChild(img);
-                def.hot.forEach(function (h) {
-                    var b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'proto-hot';
-                    b.setAttribute('data-to', h.to);
-                    if (h.s) { b.setAttribute('data-scroll', h.s); b.classList.add('proto-hot--scroll'); }
-                    b.setAttribute('aria-label', h.l);
-                    b.style.left = h.x + '%'; b.style.top = h.y + '%';
-                    b.style.width = h.w + '%'; b.style.height = h.h + '%';
-                    wrap.appendChild(b);
-                });
+
+                var scroll = document.createElement('div');
+                scroll.className = 'proto-scroll';
+                var page = document.createElement('div');
+                page.className = 'proto-page';
+                page.style.aspectRatio = '1 / ' + def.r;
+                page.appendChild(capture(key, 'ARISE app, ' + def.t + ' screen'));
+                scroll.appendChild(page);
+                wrap.appendChild(scroll);
+
+                /* fixed chrome: the top of the same capture, held in place */
+                var fixed = document.createElement('div');
+                fixed.className = 'proto-fixed';
+                if (def.top > 0) {
+                    var top = document.createElement('div');
+                    top.className = 'proto-top';
+                    top.style.height = def.top + '%';
+                    top.appendChild(capture(key, ''));
+                    fixed.appendChild(top);
+                }
+                if (def.tab) {
+                    var bar = document.createElement('img');
+                    bar.className = 'proto-tabbar';
+                    bar.src = P.base + 'tabbar-' + def.tab + '.webp';
+                    bar.alt = '';
+                    bar.draggable = false;
+                    place(bar, P.bar);
+                    fixed.appendChild(bar);
+                    P.items.forEach(function (it) { if (it.to !== key) { fixed.appendChild(hotspot(it)); } });
+                }
+                def.hot.forEach(function (h) { (h.f ? fixed : page).appendChild(hotspot(h)); });
+                wrap.appendChild(fixed);
+
                 screen.appendChild(wrap);
-                layers[key] = wrap;
-                return wrap;
+                return { wrap: wrap, scroll: scroll };
+            }
+
+            function layer(key) {
+                return layers[key] || (layers[key] = build(key));
             }
 
             function preload(key) {
-                P.screens[key].hot.forEach(function (h) {
+                var def = P.screens[key];
+                def.hot.concat(def.tab ? P.items : []).forEach(function (h) {
                     if (!layers[h.to]) { var i = new Image(); i.src = P.base + h.to + '.webp'; }
                 });
             }
 
-            function go(key, initial, scroll) {
+            /* the first scrollable screen moves a little by itself, once */
+            function nudge(l) {
+                if (nudged || l.scroll.scrollHeight <= l.scroll.clientHeight + 4) { return; }
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+                nudged = true;
+                window.setTimeout(function () {
+                    if (l.scroll.scrollTop === 0) { l.scroll.scrollTo({ top: 46, behavior: 'smooth' }); }
+                    window.setTimeout(function () {
+                        if (l.scroll.scrollTop <= 60) { l.scroll.scrollTo({ top: 0, behavior: 'smooth' }); }
+                    }, 650);
+                }, 900);
+            }
+
+            function go(key, initial) {
                 if (!P.screens[key] || key === current || busy) { return; }
-                var isTab = P.tabs.indexOf(key) !== -1;
+                var isRoot = P.roots.indexOf(key) !== -1;
                 var backIdx = stack.lastIndexOf(key);
                 var isBack = backIdx !== -1 && backIdx < stack.length - 1;
-                var mode = initial ? 'none' : scroll ? scroll : isBack ? 'pop' : isTab ? 'fade' : 'push';
-                if (scroll) { stack[stack.length - 1] = key; }
-                else if (isBack) { stack = stack.slice(0, backIdx + 1); }
-                else if (isTab) { stack = [key]; }
+                var mode = initial ? 'none' : isBack ? 'pop' : isRoot ? 'fade' : 'push';
+                if (isBack) { stack = stack.slice(0, backIdx + 1); }
+                else if (isRoot) { stack = [key]; }
                 else { stack.push(key); }
                 var hadFocus = screen.contains(document.activeElement);
 
                 var next = layer(key);
                 var prev = current && layers[current];
-                next.className = 'proto-layer is-in is-' + mode;
-                if (prev) { prev.className = 'proto-layer is-out is-' + mode; }
+                if (!isBack) { next.scroll.scrollTop = 0; }
+                next.wrap.className = 'proto-layer is-in is-' + mode;
+                if (prev) { prev.wrap.className = 'proto-layer is-out is-' + mode; }
                 current = key;
                 if (label) { label.textContent = P.screens[key].t; }
-                host.classList.toggle('is-deep', stack.length > 1 || !isTab);
+                host.classList.toggle('is-deep', key !== P.start);
                 busy = !initial;
                 window.setTimeout(function () {
-                    if (prev) { prev.className = 'proto-layer'; }
-                    next.className = 'proto-layer is-on';
+                    if (prev) { prev.wrap.className = 'proto-layer'; }
+                    next.wrap.className = 'proto-layer is-on';
                     busy = false;
                     if (hadFocus) { screen.focus({ preventScroll: true }); }
                     preload(key);
+                    if (!initial || host.hasAttribute('data-proto-nudge')) { nudge(next); }
                 }, initial ? 0 : 380);
             }
 
             host.addEventListener('click', function (e) {
                 var hot = e.target.closest('.proto-hot');
                 if (hot) {
-                    if (!touched) { touched = true; host.classList.add('is-touched'); }
-                    go(hot.getAttribute('data-to'), false, hot.getAttribute('data-scroll'));
+                    host.classList.add('is-touched');
+                    go(hot.getAttribute('data-to'));
                     return;
                 }
                 if (e.target.closest('[data-proto-reset]')) { go(P.start); return; }
@@ -231,11 +290,20 @@
                     host.classList.add('is-flash');
                 }
             });
+            screen.addEventListener('scroll', function () { host.classList.add('is-touched'); }, { capture: true, passive: true });
 
             screen.setAttribute('tabindex', '-1');
             go(host.getAttribute('data-proto') || P.start, true);
             var fallback = screen.querySelector('.proto-fallback');
             if (fallback) { fallback.remove(); }
+
+            /* nudge the first screen when the phone scrolls into view */
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    if (entries[0].isIntersecting) { nudge(layers[current]); io.disconnect(); }
+                }, { threshold: 0.7 });
+                io.observe(screen);
+            }
         });
     }
 

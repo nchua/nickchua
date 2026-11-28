@@ -798,16 +798,61 @@ a.project-row:hover .p-name {
     position: absolute;
     inset: 0;
     visibility: hidden;
+    background: #07090d;
     will-change: transform, opacity;
 }
 
-.proto-layer img {
+/* the capture scrolls; the chrome above it does not */
+.proto-scroll {
     position: absolute;
     inset: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.proto-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.proto-page {
+    position: relative;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
+}
+
+.device-screen .proto-page img,
+.device-screen .proto-top img {
+    position: absolute;
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.proto-fixed {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.proto-fixed .proto-hot {
+    pointer-events: auto;
+}
+
+.proto-top {
+    position: absolute;
+    inset: 0 0 auto 0;
+    overflow: hidden;
+}
+
+.device-screen img.proto-tabbar {
+    position: absolute;
+    inset: auto;
+    object-fit: fill;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
     -webkit-user-drag: none;
     user-select: none;
 }
@@ -829,15 +874,6 @@ a.project-row:hover .p-name {
 .proto-layer.is-out.is-pop { z-index: 3; animation: proto-pop 340ms cubic-bezier(0.4, 0, 0.6, 1) both; box-shadow: -18px 0 40px rgba(0, 0, 0, 0.5); }
 .proto-layer.is-in.is-pop { animation: proto-return 340ms cubic-bezier(0.4, 0, 0.6, 1) both; }
 
-.proto-layer.is-in.is-down { animation: proto-in-down 360ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
-.proto-layer.is-out.is-down { animation: proto-out-down 360ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
-.proto-layer.is-in.is-up { animation: proto-in-up 360ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
-.proto-layer.is-out.is-up { animation: proto-out-up 360ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
-
-@keyframes proto-in-down { from { transform: translateY(38%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes proto-out-down { from { transform: none; opacity: 1; } to { transform: translateY(-38%); opacity: 0; } }
-@keyframes proto-in-up { from { transform: translateY(-38%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes proto-out-up { from { transform: none; opacity: 1; } to { transform: translateY(38%); opacity: 0; } }
 @keyframes proto-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes proto-push { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes proto-recede { from { transform: none; opacity: 1; } to { transform: translateX(-24%); opacity: 0.5; } }
@@ -1332,14 +1368,4 @@ a.inline:hover {
     .pulse-axis,
     .pulse-label { font-size: 13px; letter-spacing: 0.08em; }
     .pulse-num { font-size: 16px; }
-}
-
-/* scroll stand-ins: a quiet chevron instead of an outline */
-.proto-hot--scroll::after {
-    box-shadow: none;
-    background: linear-gradient(to bottom, transparent, rgba(0, 212, 255, 0.14));
-}
-
-.proto-hot--scroll[data-scroll="up"]::after {
-    background: linear-gradient(to top, transparent, rgba(0, 212, 255, 0.14));
 }
